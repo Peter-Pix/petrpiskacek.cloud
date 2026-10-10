@@ -5,20 +5,7 @@ import { SparklesIcon, ArrowRightIcon, RefreshIcon } from "./icons";
 import { trackEvent } from "@/lib/track";
 import type { Block, BlockKind, BlockWithMeta, ClarifyQuestion } from "@/lib/sparring-types";
 
-const DAILY_LIMIT = 5;
 
-const RATE_LIMIT_MESSAGES = [
-  "Dneska už stačilo.",
-  "Zítra je taky den.",
-  "Šetři tokeny, člověče.",
-  "Brzdi! Nádech, výdech.",
-  "Klikáš to jak kliťák. Relax, tygře.",
-  "Nestačí? Petr ti spíchne lepší hračku.",
-  "Kámo, to není automat.",
-  "Nezvonil někdo? Běž otevřít.",
-  "Jindy, dneska už stačilo.",
-  "Nemáš nic lepšího na práci?",
-];
 
 type Phase = "input" | "clarify" | "blocks" | "done";
 
@@ -55,7 +42,6 @@ export default function SparringForm() {
   const [currentBlockIdx, setCurrentBlockIdx] = useState(0);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
-  const [limitRemaining, setLimitRemaining] = useState(DAILY_LIMIT);
 
   async function handleRandomPrompt() {
     if (loading) return;
@@ -91,14 +77,6 @@ export default function SparringForm() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ prompt: prompt.trim() }),
       });
-
-      const remaining = res.headers.get("X-RateLimit-Remaining");
-      if (remaining) setLimitRemaining(parseInt(remaining, 10));
-
-      if (res.status === 429) {
-        const msg = RATE_LIMIT_MESSAGES[Math.floor(Math.random() * RATE_LIMIT_MESSAGES.length)];
-        throw new Error(msg);
-      }
 
       if (!res.ok) {
         const data = await res.json().catch(() => ({}));
@@ -332,23 +310,6 @@ export default function SparringForm() {
                 className="flex items-center justify-between border-t px-5 py-3"
                 style={{ borderColor: "var(--border)" }}
               >
-                {/* Rate limit indikátor */}
-                <div className="flex items-center gap-2 text-xs" style={{ color: limitRemaining <= 2 ? '#ef4444' : 'var(--text-muted)' }}>
-                  <div className="flex gap-0.5">
-                    {Array.from({ length: DAILY_LIMIT }).map((_, i) => (
-                      <div
-                        key={i}
-                        className="w-1.5 h-1.5 rounded-full transition-all"
-                        style={{
-                          backgroundColor: i < limitRemaining ? 'var(--gold)' : 'var(--border)',
-                          opacity: i < limitRemaining ? 1 : 0.3,
-                        }}
-                      />
-                    ))}
-                  </div>
-                  <span>{limitRemaining}/{DAILY_LIMIT} dnes</span>
-                </div>
-
                 <div className="flex flex-col sm:flex-row items-center gap-3">
                 <button
                   onClick={() => void handleRandomPrompt()}

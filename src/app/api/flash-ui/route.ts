@@ -2,30 +2,6 @@ import { NextRequest, NextResponse } from "next/server";
 import { MODELS } from "@/lib/models";
 import { chatCompletion } from "@/lib/ollama";
 
-const DAILY_LIMIT = 5;
-
-const ipUsage = new Map<string, { count: number; date: string }>();
-
-function getClientIP(req: NextRequest): string {
-  const forwarded = req.headers.get("x-forwarded-for");
-  if (forwarded) return forwarded.split(",")[0].trim();
-  return req.headers.get("x-real-ip") || "unknown";
-}
-
-function checkRateLimit(ip: string): { allowed: boolean; remaining: number; resetDate: string } {
-  const today = new Date().toISOString().split("T")[0];
-  const record = ipUsage.get(ip);
-  if (!record || record.date !== today) {
-    ipUsage.set(ip, { count: 1, date: today });
-    return { allowed: true, remaining: DAILY_LIMIT - 1, resetDate: today };
-  }
-  if (record.count >= DAILY_LIMIT) {
-    return { allowed: false, remaining: 0, resetDate: today };
-  }
-  record.count++;
-  return { allowed: true, remaining: DAILY_LIMIT - record.count, resetDate: today };
-}
-
 const SYSTEM_PROMPT = [
   "Jsi expertní frontend kodér. Na základě zadání klienta vytvoříš jeden kompletní, izolovaný HTML dokument, který lze okamžitě zobrazit v prohlížeči.",
   "",
@@ -151,28 +127,6 @@ function wrapFragment(fragment: string): string {
 
 export async function POST(req: NextRequest) {
   try {
-    const ip = getClientIP(req);
-    const limit = checkRateLimit(ip);
-
-    if (!limit.allowed) {
-      return NextResponse.json(
-        {
-          error: "Denní limit využitý.",
-          message: "Dneska jsi vyčerpal svých 5 návrhů. Zítra máš zase plnou náruč možností.",
-          limit: DAILY_LIMIT,
-          remaining: 0,
-        },
-        {
-          status: 429,
-          headers: {
-            "X-RateLimit-Limit": String(DAILY_LIMIT),
-            "X-RateLimit-Remaining": "0",
-            "X-RateLimit-Reset": limit.resetDate,
-          },
-        }
-      );
-    }
-
     const body = await req.json();
     const { prompt } = body;
 
@@ -209,8 +163,6 @@ export async function POST(req: NextRequest) {
       headers: {
         "Content-Type": "text/plain; charset=utf-8",
         "Cache-Control": "no-cache",
-        "X-RateLimit-Limit": String(DAILY_LIMIT),
-        "X-RateLimit-Remaining": String(limit.remaining),
       },
     });
   } catch (err) {

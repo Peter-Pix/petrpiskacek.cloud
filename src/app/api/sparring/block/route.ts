@@ -3,30 +3,6 @@ import { MODELS, OPENROUTER_URL } from "@/lib/models";
 import { chatCompletion } from "@/lib/ollama";
 
 const OPENROUTER_MODEL = "google/gemini-2.5-flash";
-const DAILY_LIMIT = 5;
-
-const ipUsage = new Map<string, { count: number; date: string }>();
-
-function getClientIP(req: NextRequest): string {
-  const forwarded = req.headers.get("x-forwarded-for");
-  if (forwarded) return forwarded.split(",")[0].trim();
-  return req.headers.get("x-real-ip") || "unknown";
-}
-
-function checkRateLimit(ip: string): { allowed: boolean; remaining: number; resetDate: string } {
-  const today = new Date().toISOString().split("T")[0];
-  const record = ipUsage.get(ip);
-  if (!record || record.date !== today) {
-    ipUsage.set(ip, { count: 1, date: today });
-    return { allowed: true, remaining: DAILY_LIMIT - 1, resetDate: today };
-  }
-  if (record.count >= DAILY_LIMIT) {
-    return { allowed: false, remaining: 0, resetDate: today };
-  }
-  record.count++;
-  return { allowed: true, remaining: DAILY_LIMIT - record.count, resetDate: today };
-}
-
 const BLOCK_SCHEMAS: Record<string, Record<string, string>> = {
   core: {
     what: "1 věta — CO to je",
@@ -169,28 +145,6 @@ async function callOpenRouter(prompt: string, answers: Record<string, string>, b
 
 export async function POST(req: NextRequest) {
   try {
-    const ip = getClientIP(req);
-    const limit = checkRateLimit(ip);
-
-    if (!limit.allowed) {
-      return NextResponse.json(
-        {
-          error: "Denní limit vyčerpán.",
-          message: "Můžeš generovat max 5x denně. Zkus to zítra.",
-          limit: DAILY_LIMIT,
-          remaining: 0,
-        },
-        {
-          status: 429,
-          headers: {
-            "X-RateLimit-Limit": String(DAILY_LIMIT),
-            "X-RateLimit-Remaining": "0",
-            "X-RateLimit-Reset": limit.resetDate,
-          },
-        }
-      );
-    }
-
     const body = await req.json();
     const { prompt, answers, blockKind } = body;
 
@@ -204,12 +158,7 @@ export async function POST(req: NextRequest) {
     // 1. Attempt Ollama Cloud
     try {
       const block = await callOllama(prompt, answers, blockKind);
-      return NextResponse.json({ block }, {
-        headers: {
-          "X-RateLimit-Limit": String(DAILY_LIMIT),
-          "X-RateLimit-Remaining": String(limit.remaining),
-        },
-      });
+      return NextResponse.json({ block });
     } catch (ollamaErr) {
       console.error("Ollama failed:", ollamaErr);
     }
@@ -217,12 +166,7 @@ export async function POST(req: NextRequest) {
     // 2. Fallback to OpenRouter
     try {
       const block = await callOpenRouter(prompt, answers, blockKind);
-      return NextResponse.json({ block }, {
-        headers: {
-          "X-RateLimit-Limit": String(DAILY_LIMIT),
-          "X-RateLimit-Remaining": String(limit.remaining),
-        },
-      });
+      return NextResponse.json({ block });
     } catch (orErr) {
       console.error("OpenRouter fallback failed:", orErr);
     }
@@ -230,13 +174,7 @@ export async function POST(req: NextRequest) {
     // 3. Both failed
     return NextResponse.json(
       { error: "AI služba není dostupná. Zkus to prosím později." },
-      {
-        status: 502,
-        headers: {
-          "X-RateLimit-Limit": String(DAILY_LIMIT),
-          "X-RateLimit-Remaining": String(limit.remaining),
-        },
-      }
+      { status: 502 }
     );
   } catch (err) {
     console.error("Block API critical error:", err);

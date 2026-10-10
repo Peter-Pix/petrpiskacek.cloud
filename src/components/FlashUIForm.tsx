@@ -34,7 +34,6 @@ const ROTATING_TEXTS = [
   "landing page",
 ];
 
-const DAILY_LIMIT = 5;
 
 // Particle background
 function ParticleBackground() {
@@ -83,28 +82,6 @@ function RotatingPlaceholder({ isActive }: { isActive: boolean }) {
   );
 }
 
-// Rate limit dots
-function RateLimitIndicator({ remaining }: { remaining: number }) {
-  const isLow = remaining <= 2;
-  return (
-    <div className="flex items-center gap-2 text-xs" style={{ color: isLow ? '#ef4444' : 'var(--text-muted)' }}>
-      <div className="flex gap-0.5">
-        {Array.from({ length: DAILY_LIMIT }).map((_, i) => (
-          <div
-            key={i}
-            className="w-1.5 h-1.5 rounded-full transition-all"
-            style={{
-              backgroundColor: i < remaining ? 'var(--gold)' : 'var(--border)',
-              opacity: i < remaining ? 1 : 0.3,
-            }}
-          />
-        ))}
-      </div>
-      <span>{remaining}/{DAILY_LIMIT} dnes</span>
-    </div>
-  );
-}
-
 export default function FlashUIForm() {
   const [prompt, setPrompt] = useState("");
   const [html, setHtml] = useState("");
@@ -115,7 +92,6 @@ export default function FlashUIForm() {
   const [copied, setCopied] = useState(false);
   const [showCode, setShowCode] = useState(false);
   const [hasResult, setHasResult] = useState(false);
-  const [limitRemaining, setLimitRemaining] = useState(DAILY_LIMIT);
 
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const iframeRef = useRef<HTMLIFrameElement>(null);
@@ -218,15 +194,9 @@ ${rawHtml}
       clearInterval(progressInterval);
       setProgress(100);
 
-      const remaining = res.headers.get("X-RateLimit-Remaining");
-      if (remaining) setLimitRemaining(parseInt(remaining));
-
       if (!res.ok) {
         const data = await res.json().catch(() => ({}));
-        setError(res.status === 429
-          ? data.message || `Dneska jsi vyčerpal svých ${DAILY_LIMIT} návrhů. Zítra máš zase plnou náruč možností.`
-          : data.error || "Omlouváme se — Flash UI má právě takový nával zájmu, že se to chvilku zaseklo. Zkus to znovu."
-        );
+        setError(data.error || "Omlouváme se — Flash UI má právě takový nával zájmu, že se to chvilku zaseklo. Zkus to znovu.");
         setHtml("");
         setHasResult(false);
         return;
@@ -321,8 +291,6 @@ ${rawHtml}
                 className="flex items-center justify-between border-t px-5 py-3"
                 style={{ borderColor: "var(--border)" }}
               >
-                <RateLimitIndicator remaining={limitRemaining} />
-
                 <div className="flex gap-2">
                   {loading && (
                     <button
