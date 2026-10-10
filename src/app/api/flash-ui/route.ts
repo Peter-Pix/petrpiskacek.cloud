@@ -192,7 +192,7 @@ export async function POST(req: NextRequest) {
         { role: "user", content: prompt },
       ],
       temperature: 0.3,
-      max_tokens: 4096,
+      max_tokens: 8000,
     });
 
     const html = extractHtml(rawOutput);

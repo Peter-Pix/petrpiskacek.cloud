@@ -12,6 +12,10 @@ export interface ChatOptions {
   max_tokens?: number;
   stream?: boolean;
   response_format?: { type: "json_object" };
+  // Vypne chain-of-thought. deepseek-v4.1-flash má defaultně zapnuté "thinking",
+  // které u dlouhých promptů sežere celý max_tokens budget → prázdný content
+  // (finish_reason:"length"). "none" tohle spolehlivě vypne. Viz lesson 2026-10-06.
+  reasoning_effort?: "none" | "low" | "medium" | "high";
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   [key: string]: any;
 }
@@ -46,6 +50,8 @@ export async function chatCompletion(options: ChatOptions): Promise<ChatCompleti
     model: options.model || "deepseek-v4.1-flash",
     messages: options.messages,
     stream: options.stream ?? false,
+    // KRITICKÉ: bez tohoto deepseek-v4.1-flash utopí celý budget v CoT a vrátí prázdný content.
+    reasoning_effort: options.reasoning_effort ?? "none",
   };
 
   if (options.temperature !== undefined) body.temperature = options.temperature;
@@ -54,7 +60,7 @@ export async function chatCompletion(options: ChatOptions): Promise<ChatCompleti
 
   // Přenes libovolné další optiony (např. pro specifické modely), ale nepřepisuj známá pole
   for (const [key, value] of Object.entries(options)) {
-    if (!["model", "messages", "temperature", "max_tokens", "stream", "response_format"].includes(key)) {
+    if (!["model", "messages", "temperature", "max_tokens", "stream", "response_format", "reasoning_effort"].includes(key)) {
       body[key] = value;
     }
   }
