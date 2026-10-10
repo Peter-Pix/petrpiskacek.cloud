@@ -83,11 +83,17 @@ function safeParseJSON(text: string): unknown {
 async function callOllama(prompt: string, answers: Record<string, string>, blockKind: string): Promise<unknown> {
   const systemPrompt = buildSystemPrompt(blockKind, prompt, answers);
 
+  // ⚠️ Ollama Cloud vrací finish_reason:"load" + prázdný content, pokud request
+  // obsahuje POUZE system zprávu (žádný user message) → model se "nenačte".
+  // Proto je user message POVINNÁ, i když je celý prompt v systemu.
   const { content } = await chatCompletion({
     model: MODELS.sparring,
-    messages: [{ role: "system", content: systemPrompt }],
+    messages: [
+      { role: "system", content: systemPrompt },
+      { role: "user", content: "Vygeneruj blok." },
+    ],
     temperature: 0.5,
-    max_tokens: 400,
+    max_tokens: 2000,
     response_format: { type: "json_object" },
   });
 
@@ -117,7 +123,10 @@ async function callOpenRouter(prompt: string, answers: Record<string, string>, b
     },
     body: JSON.stringify({
       model: OPENROUTER_MODEL,
-      messages: [{ role: "system", content: systemPrompt }],
+      messages: [
+        { role: "system", content: systemPrompt },
+        { role: "user", content: "Vygeneruj blok." },
+      ],
       response_format: { type: "json_object" },
     }),
   });
