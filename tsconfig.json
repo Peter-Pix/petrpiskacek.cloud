@@ -20,7 +20,8 @@
     ],
     "paths": {
       "@/*": ["./src/*"],
-      "@piskacek/ui": ["./src/vendor/ui/dist/index.js"]
+      "@piskacek/ui": ["./src/vendor/ui/dist/index.js"],
+      "@/vendor/ollama/*": ["./src/vendor/ollama/*"]
     }
   },
   "include": [
