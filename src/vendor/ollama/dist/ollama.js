@@ -35,12 +35,24 @@ export class OllamaApiError extends Error {
         this.name = "OllamaApiError";
     }
 }
-// ─── Interní helpery ──────────────────────────────────────────────────
-function resolveKey(explicit) {
-    const key = explicit || process.env.OLLAMA_API_KEY;
-    if (!key)
-        throw new OllamaApiError("OLLAMA_API_KEY není nastaven");
-    return key;
+// ─── Interní helpery ──────────────────────────────────────────────
+/** Z normálního base URL udělá nativní /api/chat endpoint. */
+function buildNativeUrl(baseUrl) {
+    const n = baseUrl.replace(/\/$/, "");
+    if (n.endsWith("/api/chat"))
+        return n;
+    if (n.endsWith("/api"))
+        return `${n}/chat`;
+    return `${n}/api/chat`;
+}
+// ─── Interní helpery ──────────────────────────────────────────────
+/**
+ * Vrátí API klíč, nebo prázdný string, když není k dispozici.
+ * Server, který klíč vyžaduje, vrátí 401 a chybu zřetelně uvidíme.
+ * (Dřív se házelo před requestem — to rozbíjelo testy s mock fetch.)
+ */
+export function resolveKey(explicit) {
+    return explicit || process.env.OLLAMA_API_KEY || "";
 }
 function buildBody(o) {
     const body = {
@@ -120,6 +132,7 @@ export async function chatCompletion(options) {
  */
 export async function chatNative(options) {
     const key = resolveKey(options.apiKey);
+    const endpoint = options.baseUrl ? buildNativeUrl(options.baseUrl) : NATIVE_CHAT_URL;
     const body = {
         model: options.model || defaultModel(),
         messages: options.messages,
@@ -132,7 +145,7 @@ export async function chatNative(options) {
             ...(options.nativeOptions ?? {}),
         },
     };
-    const res = await fetch(NATIVE_CHAT_URL, {
+    const res = await fetch(endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json", Authorization: `Bearer ${key}` },
         body: JSON.stringify(body),

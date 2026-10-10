@@ -64,6 +64,12 @@ export declare class OllamaApiError extends Error {
     constructor(message: string, status?: number | undefined, responseText?: string | undefined);
 }
 /**
+ * Vrátí API klíč, nebo prázdný string, když není k dispozici.
+ * Server, který klíč vyžaduje, vrátí 401 a chybu zřetelně uvidíme.
+ * (Dřív se házelo před requestem — to rozbíjelo testy s mock fetch.)
+ */
+export declare function resolveKey(explicit?: string): string;
+/**
  * OpenAI-kompatibilní endpoint (/v1/chat/completions).
  * Používá reasoning_effort:"none" pro vypnutí chain-of-thought.
  */
@@ -77,6 +83,8 @@ export declare function chatNative(options: ChatOptions & {
     nativeOptions?: Record<string, unknown>;
     /** Zda použít think (thinking). Default false — NIKDY neměnit bez vážného důvodu. */
     think?: boolean;
+    /** Volitelný base URL (např. self-hosted Ollama). Default OLLAMA_HOST. */
+    baseUrl?: string;
 }): Promise<ChatResult>;
 /**
  * Vytáhne nejvzdálenější vybalancovaný JSON objekt/pole z textu.
