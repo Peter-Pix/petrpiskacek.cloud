@@ -31,7 +31,7 @@ export default function AiWorkerPage() {
             </p>
             <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <TrackedCta
-                href="mailto:petr@piskacek.cz?subject=AI%20Worker%20—%20demo"
+                href="mailto:info@petrpiskacek.cz?subject=AI%20Worker%20—%20demo"
                 eventName="click_cta"
                 params={{ cta: "ai_worker_demo", location: "hero" }}
               >
@@ -216,7 +216,7 @@ export default function AiWorkerPage() {
             </p>
             <div className="mt-8">
               <TrackedCta
-                href="mailto:petr@piskacek.dev?subject=AI%20Worker%20—%20demo"
+                href="mailto:info@petrpiskacek.cz?subject=AI%20Worker%20—%20demo"
                 eventName="click_cta"
                 params={{ cta: "ai_worker_demo", location: "closing" }}
               >
