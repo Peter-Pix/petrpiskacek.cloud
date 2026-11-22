@@ -218,6 +218,99 @@ export default function AiWorkerPage() {
         </div>
       </section>
 
+      {/* CO KONKRÉTNĚ UMÍ — use casy, ne features */}
+      <section id="umim" className="section-apple" style={{ paddingTop: "4rem" }}>
+        <div className="container-apple">
+          <div className="mx-auto max-w-2xl text-center">
+            <p className="eyebrow">Co konkrétně</p>
+            <h2 className="text-4xl font-light tracking-tight md:text-5xl" style={{ color: "var(--text-primary)" }}>
+              Čtyři věci, které ti
+              <br />
+              <span className="text-gradient-gold">sežerou nejvíc času.</span>
+            </h2>
+            <p className="mt-4 text-base leading-relaxed md:text-lg" style={{ color: "var(--text-secondary)" }}>
+              Ne obecné „AI ti pomůže". Tohle jsou konkrétní procesy, které dneska děláš rukama.
+            </p>
+          </div>
+
+          <div className="mt-12 grid gap-6 md:grid-cols-2">
+            {[
+              {
+                num: "01",
+                title: "E-maily, které se odpoví samy",
+                problem: "Ráno otevřeš schránku a máš tam 60 věcí. Dvě hodiny jen třídíš, co je důležité.",
+                solution:
+                  "Agent přečte každý e-mail, rozhodne, co je rutina a co potřebuje tebe. Rutinu rovnou odpoví, u zbytku připraví koncept. Ty si jen projdeš, doladíš a pošleš.",
+                proof: "Karel Robot — tři akce (odpovědět, potvrdit, eskalovat), 21 testů, běží na karel.petrpiskacek.cloud",
+                metric: "2 h denně → 20 min",
+              },
+              {
+                num: "02",
+                title: "Blog, který píše sám",
+                problem: "Víš, že psát články přivádí lidi. Ale napsat dva do měsíce je nad tvoje síly.",
+                solution:
+                  "Agent hlídá novinky ve tvém oboru, vybere, co má smysl, a napíše článek tvým stylem. Stejným tónem jako tvoje webovky, ne jako ChatGPT.",
+                proof: "The PC News — autonomní redakční systém, monitoruje zdroje a generuje denní obsah",
+                metric: "0 článků → 8 měsíčně",
+              },
+              {
+                num: "03",
+                title: "Leady, které ti přistanou v mailu",
+                problem: "Potřebuješ oslovit firmy, ale ručně projít weby, vypsat kontakty a napsat prospekt je práce na týden.",
+                solution:
+                  "Agent projde weby firem s tvým zaměřením, vyhodnotí, jestli vůbec dávají smysl, a napíše každé osobní prospekt podle toho, co reálně dělají.",
+                proof: "Sovereign OS — 50 ověřených firem v 13 sektorech, každá se skóre a analýzou bolesti, hotovo za jeden běh",
+                metric: "týden → jeden běh",
+              },
+              {
+                num: "04",
+                title: "Nikdo ti nepropadne",
+                problem: "Odpovíš na pár mailů, zbytek zapadne. Za měsíc zjistíš, že ti utekly tři zakázky.",
+                solution:
+                  "Agent hlídá, komu jsi neodpověděl, komu se neozval zpátky a kde už je ticho moc dlouho. Připomene ti to dřív, než je pozdě.",
+                proof: "Highfive — AI shrne předchozí směny, aby nikdo nezačínal naslepo",
+                metric: "0 propadlých leadů",
+              },
+            ].map((c) => (
+              <div key={c.num} className="bento-item flex flex-col">
+                <div className="flex items-baseline gap-3">
+                  <span className="text-2xl font-light text-gradient-gold">{c.num}</span>
+                  <h3 className="text-xl font-medium leading-snug" style={{ color: "var(--text-primary)" }}>
+                    {c.title}
+                  </h3>
+                </div>
+
+                <p className="mt-4 text-sm leading-relaxed" style={{ color: "var(--text-muted)" }}>
+                  <span className="font-medium" style={{ color: "var(--text-secondary)" }}>Dnes: </span>
+                  {c.problem}
+                </p>
+
+                <p className="mt-3 flex-1 text-sm leading-relaxed" style={{ color: "var(--text-secondary)" }}>
+                  <span className="font-medium" style={{ color: "var(--gold)" }}>Potom: </span>
+                  {c.solution}
+                </p>
+
+                <div className="mt-5 border-t pt-4" style={{ borderColor: "var(--border)" }}>
+                  <p className="text-[11px] leading-relaxed" style={{ color: "var(--text-muted)" }}>
+                    {c.proof}
+                  </p>
+                  <p className="mt-2 text-sm font-medium" style={{ color: "var(--gold)" }}>
+                    {c.metric}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="mx-auto mt-10 max-w-2xl text-center">
+            <p className="text-sm leading-relaxed" style={{ color: "var(--text-muted)" }}>
+              Tohle je výběr. Když máš jinou rutinu, která ti bere hodiny —
+              napiš mi ji a řeknu ti, jestli se to vyplatí automatizovat.
+            </p>
+          </div>
+        </div>
+      </section>
+
       {/* JAK TO FUNGUJE */}
       <section className="section-apple" style={{ paddingTop: "4rem" }}>
         <div className="container-apple">
