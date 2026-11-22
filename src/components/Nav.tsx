@@ -7,9 +7,8 @@ import { SiteSwitcher } from "@piskacek/ui";
 
 const links = [
   { href: "/", label: "Domů" },
-  { href: "/ai-worker", label: "AI Worker" },
-  { href: "/challenge", label: "Otestuj mě" },
-  { href: "/flash-ui", label: "Flash UI" },
+  { href: "/ukazky", label: "Ukázky" },
+  { href: "/cenik", label: "Ceník" },
 ];
 
 export default function Nav() {
@@ -27,6 +26,15 @@ export default function Nav() {
             </Link>
           </li>
         ))}
+        <li>
+          <a
+            href="mailto:info@petrpiskacek.cz"
+            className="rounded-full px-4 py-1.5 text-sm font-medium transition-opacity hover:opacity-85"
+            style={{ background: "var(--gold)", color: "#09090b" }}
+          >
+            Napsat
+          </a>
+        </li>
       </ul>
 
       <div className="flex items-center gap-2 md:hidden">
@@ -63,6 +71,16 @@ export default function Nav() {
                 </Link>
               </li>
             ))}
+            <li>
+              <a
+                href="mailto:info@petrpiskacek.cz"
+                onClick={() => setOpen(false)}
+                className="block rounded-full px-5 py-3 text-center text-base font-medium"
+                style={{ background: "var(--gold)", color: "#09090b" }}
+              >
+                Napsat
+              </a>
+            </li>
           </ul>
         </div>
       )}
