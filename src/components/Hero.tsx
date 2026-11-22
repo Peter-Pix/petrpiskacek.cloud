@@ -6,17 +6,17 @@ import { trackEvent } from "@/lib/track";
 
 // Rotující výroky — krátké, sebevědomé, bez klišé
 const ROTATING_QUOTES = [
-  "Sny jsou kód.",
-  "To podstatné.",
-  "Vyšší úroveň.",
-  "Rychle s duší.",
+  "Míň práce.",
+  "Víc hotovo.",
+  "Ráno bez e-mailů.",
+  "Hotovo do oběda.",
 ];
 
 // Reálné důkazy — čísla, která jdou ověřit
 const PROOF = [
-  { value: "6", label: "běžících aplikací" },
-  { value: "1 194", label: "entit v databázi" },
-  { value: "24/7", label: "bez výpadku" },
+  { value: "6", label: "nástrojů v provozu" },
+  { value: "1 194", label: "entit ve 4rap.cz" },
+  { value: "0 Kč", label: "za tvoje data" },
 ];
 
 export default function Hero() {
@@ -92,7 +92,7 @@ export default function Hero() {
           className="eyebrow mb-5 animate-fade-in-up"
           style={{ color: "var(--gold)" }}
         >
-          AI infrastruktura · Praha
+          Praha · AI nástroje na míru
         </p>
 
         <h1
@@ -112,15 +112,9 @@ export default function Hero() {
           className="subhead mx-auto mb-4 max-w-xl animate-fade-in-up"
           style={{ animationDelay: "0.3s" }}
         >
-          Stavím AI systémy, které pracují samy. Ne sliby — běžící aplikace.
+          Postavím ti nástroj, který ti vrátí hodiny denně. Tohle je šest z nich — otevři si kterýkoliv.
         </p>
 
-        <p
-          className="mx-auto mb-10 max-w-md text-sm animate-fade-in-up"
-          style={{ animationDelay: "0.35s", color: "var(--text-muted)" }}
-        >
-          Každá aplikace níž je live. Můžeš si ji otevřít právě teď.
-        </p>
 
         <div
           className="flex flex-col items-center justify-center gap-3 animate-fade-in-up sm:flex-row"
@@ -133,7 +127,7 @@ export default function Hero() {
               trackEvent("click_cta", { cta: "hero_ai_worker", location: "hero" })
             }
           >
-            Chci AI pracovníka
+            Chci ušetřit hodiny
           </Link>
           <a
             href="#apps"
@@ -142,7 +136,7 @@ export default function Hero() {
               trackEvent("click_cta", { cta: "hero_apps", location: "hero" })
             }
           >
-            Prohlédnout aplikace
+            Podívat se, co umí
           </a>
         </div>
 

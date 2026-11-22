@@ -53,15 +53,16 @@ export default function AiWorkerPage() {
       <section className="section-apple">
         <div className="container-apple">
           <div className="mx-auto max-w-3xl text-center">
-            <p className="eyebrow">Autonomní AI pracovník</p>
+            <p className="eyebrow">AI pracovník na míru</p>
             <h1 className="headline-xl mt-4 font-light tracking-tight" style={{ color: "var(--text-primary)" }}>
-              Váš tým nepotřebuje víc lidí.
+              Ráno otevřeš schránku
               <br />
-              <span className="text-gradient-gold">Potřebuje AI pracovníka.</span>
+              <span className="text-gradient-gold">a je to hotové.</span>
             </h1>
             <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed" style={{ color: "var(--text-secondary)" }}>
-              Nasazuju AI agenty, kteří převezmou repetitivní práci — e-maily, reporting, data, obsah.
-              Ne sliby: ukážu běžící systémy, které si můžeš otevřít právě teď.
+              Postavím ti AI agenta, který převezme rutinu — e-maily, reporting, data.
+              Běží u tebe a vrátí ti hodiny denně. Nejdřív ti ukážu fungující systémy,
+              pak se bavíme o ceně.
             </p>
             <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <TrackedCta
@@ -88,7 +89,7 @@ export default function AiWorkerPage() {
       <section className="section-apple" style={{ paddingTop: "4rem" }}>
         <div className="container-apple">
           <div className="mx-auto max-w-2xl text-center">
-            <p className="eyebrow">Reálné výsledky</p>
+            <p className="eyebrow">Tohle už běží</p>
             <h2 className="text-4xl font-light tracking-tight md:text-5xl" style={{ color: "var(--text-primary)" }}>
               Postavené. Běžící. Ověřitelné.
             </h2>
@@ -177,12 +178,12 @@ export default function AiWorkerPage() {
           <div className="mx-auto max-w-2xl text-center">
             <p className="eyebrow">Kde začít</p>
             <h2 className="text-4xl font-light tracking-tight md:text-5xl" style={{ color: "var(--text-primary)" }}>
-              Vyber si podle toho,
+              Co ti to vrátí,
               <br />
-              <span className="text-gradient-gold">kde právě jsi.</span>
+              <span className="text-gradient-gold">než co to stojí.</span>
             </h2>
             <p className="mt-4 text-lg" style={{ color: "var(--text-secondary)" }}>
-              Tři cesty. Žádná nekončí slepou uličkou.
+              Tři cesty. Vyber tu, kde právě stojíš.
             </p>
           </div>
 
@@ -192,16 +193,17 @@ export default function AiWorkerPage() {
               <div className="max-w-xl">
                 <p className="eyebrow">Už OpenClaw máš</p>
                 <h3 className="mt-3 text-2xl font-light md:text-3xl" style={{ color: "var(--text-primary)" }}>
-                  Nejdřív zjistíme, jestli je v bezpečí.
+                  Zjistím, co ti v systému teče mezi prsty.
                 </h3>
                 <p className="mt-3 text-sm leading-relaxed" style={{ color: "var(--text-secondary)" }}>
-                  Většina lidí si OpenClaw nainstaluje a nechá ho s právy, která by neměl mít.
-                  Projdu konfiguraci, oprávnění, secrets a sandbox. Dostaneš report a opravím, co hoří.
+                  Většina lidí si agenta pustí s právy, která by mít neměl — a neví o tom.
+                  Projdu konfiguraci, oprávnění a přístupy. Dostaneš seznam toho, co hoří,
+                  a opravím to, co je potřeba hned.
                 </p>
               </div>
               <div className="shrink-0 text-left lg:text-right">
                 <div className="text-3xl font-light" style={{ color: "var(--text-primary)" }}>2 900 Kč</div>
-                <div className="mt-1 text-xs" style={{ color: "var(--text-muted)" }}>jednorázově · do 3 dnů</div>
+                <div className="mt-1 text-xs" style={{ color: "var(--text-muted)" }}>do 3 dnů · pak víš, na čem jsi</div>
                 <div className="mt-4">
                   <TrackedCta
                     href={"mailto:info@petrpiskacek.cz?subject=" + encodeURIComponent("Audit AI agenta")}
@@ -228,9 +230,9 @@ export default function AiWorkerPage() {
               Nejčastější volba
             </div>
 
-            <p className="eyebrow">Začínáš od nuly</p>
+            <p className="eyebrow">Když začínáš</p>
             <h3 className="mt-3 max-w-xl text-2xl font-light md:text-3xl" style={{ color: "var(--text-primary)" }}>
-              Hotový agent do 48 hodin. Ty jen řekneš, co má dělat.
+              Za dva dny ti agent vyřizuje e-maily. Ty jen řekneš, co má dělat.
             </h3>
 
             <div className="mt-8 grid gap-6 md:grid-cols-2">
@@ -240,12 +242,12 @@ export default function AiWorkerPage() {
                   <h4 className="text-lg font-medium" style={{ color: "var(--text-primary)" }}>Start</h4>
                   <div className="text-2xl font-light" style={{ color: "var(--gold)" }}>6 900 Kč</div>
                 </div>
-                <p className="mt-1 text-xs" style={{ color: "var(--text-muted)" }}>Pro jednoho člověka</p>
+                <p className="mt-1 text-xs" style={{ color: "var(--text-muted)" }}>Když to máš zatím na sobě</p>
                 <ul className="mt-5 space-y-2.5 text-sm" style={{ color: "var(--text-secondary)" }}>
                   {[
-                    "1 agent, tvoje e-maily a kalendář",
-                    "Ovládáš ho přes Telegram nebo WhatsApp",
-                    "Zabezpečeno od prvního dne",
+                    "Ráno máš e-maily roztříděné a odpovězené",
+                    "Píšeš mu přes Telegram, jako bys psal člověku",
+                    "Zamčený tak, že se k němu nedostane nikdo cizí",
                     "14 dní, kdy ti s ním sedím za zadkem",
                   ].map((i) => (
                     <li key={i} className="flex gap-2.5">
@@ -271,13 +273,13 @@ export default function AiWorkerPage() {
                   <h4 className="text-lg font-medium" style={{ color: "var(--text-primary)" }}>Tým</h4>
                   <div className="text-2xl font-light" style={{ color: "var(--text-primary)" }}>19 900 Kč</div>
                 </div>
-                <p className="mt-1 text-xs" style={{ color: "var(--text-muted)" }}>Pro 3–10 lidí</p>
+                <p className="mt-1 text-xs" style={{ color: "var(--text-muted)" }}>Když to má dělat víc lidí</p>
                 <ul className="mt-5 space-y-2.5 text-sm" style={{ color: "var(--text-secondary)" }}>
                   {[
-                    "Jeden agent, celý tým — každý má vlastní kontext",
-                    "Napojení na CRM nebo účetnictví",
-                    "Školení 2 hodiny, ať to lidi fakt používají",
-                    "30 dní podpory",
+                    "Každý v týmu má vlastní kontext, ne společný zmatek",
+                    "Napojený na CRM nebo účetnictví, co už máš",
+                    "Dvě hodiny školení — a lidi to fakt začnou používat",
+                    "30 dní, kdy zvedám telefon",
                   ].map((i) => (
                     <li key={i} className="flex gap-2.5">
                       <span style={{ color: "var(--text-muted)" }}>✓</span>
@@ -309,16 +311,16 @@ export default function AiWorkerPage() {
               <div className="max-w-xl">
                 <p className="eyebrow">Firma, kde to musí šlapat</p>
                 <h3 className="mt-3 text-2xl font-light md:text-3xl" style={{ color: "var(--text-primary)" }}>
-                  Ne jeden agent. Změna, jak firma pracuje.
+                  Ne jeden agent. Aby firma konečně přestala ztrácet hodiny.
                 </h3>
                 <p className="mt-3 text-sm leading-relaxed" style={{ color: "var(--text-secondary)" }}>
-                  Projdeme procesy, najdeme, kde se ztrácí nejvíc hodin, a nasadíme 3–5 workflow
-                  napojených na tvoje systémy. Se SLA, ne s příslibem.
+                  Projdeme, kde se ti ztrácí nejvíc hodin, a nasadíme tři až pět workflow
+                  napojených na tvoje systémy. Se SLA a s čísly na konci.
                 </p>
               </div>
               <div className="shrink-0 text-left lg:text-right">
                 <div className="text-3xl font-light" style={{ color: "var(--text-primary)" }}>od 49 000 Kč</div>
-                <div className="mt-1 text-xs" style={{ color: "var(--text-muted)" }}>dle rozsahu · 4–8 týdnů</div>
+                <div className="mt-1 text-xs" style={{ color: "var(--text-muted)" }}>dle rozsahu · první výsledky do 3 týdnů</div>
                 <div className="mt-4">
                   <TrackedCta
                     href={"mailto:info@petrpiskacek.cz?subject=" + encodeURIComponent("AI Worker — Firemní")}
@@ -338,11 +340,11 @@ export default function AiWorkerPage() {
             <div className="mx-auto max-w-2xl text-center">
               <p className="eyebrow">A pak</p>
               <h3 className="mt-3 text-2xl font-light md:text-3xl" style={{ color: "var(--text-primary)" }}>
-                Agent běží. Někdo se o něj musí starat.
+                Agent běží. Ať běží i za půl roku.
               </h3>
               <p className="mt-3 text-sm leading-relaxed" style={{ color: "var(--text-secondary)" }}>
-                OpenClaw se mění každý týden. Integrace se rozbíjí. Přicházejí bezpečnostní záplaty.
-                Buď to řešíš ty večer, nebo to řeším já za paušál.
+                OpenClaw se mění každý týden. Integrace se rozbíjí. Přicházejí záplaty.
+                Buď to řešíš ty po večerech, nebo to řeším já za paušál — a ty máš klid.
               </p>
             </div>
 
@@ -351,14 +353,14 @@ export default function AiWorkerPage() {
                 {
                   name: "Klid",
                   price: "2 490",
-                  desc: "Monitoring, aktualizace, bezpečnostní patche, měsíční report co agent ušetřil.",
-                  note: "Pro jednoho agenta",
+                  desc: "Dohlížím, aktualizuju, záplatuju. Každý měsíc ti pošlu, kolik hodin ti to vrátilo.",
+                  note: "Jeden agent",
                 },
                 {
                   name: "Růst",
                   price: "4 990",
-                  desc: "Vše z Klidu + ladění workflow, nové integrace do 4 h měsíčně, kvartální revize.",
-                  note: "Pro tým nebo víc agentů",
+                  desc: "Všechno z Klidu, plus ladění workflow a nové integrace do čtyř hodin měsíčně. Jednou za čtvrt roku revize.",
+                  note: "Tým nebo víc agentů",
                   highlight: true,
                 },
               ].map((r) => (
@@ -382,9 +384,9 @@ export default function AiWorkerPage() {
 
           <div className="mx-auto mt-12 max-w-2xl rounded-2xl border p-5 text-center" style={{ borderColor: "var(--border)" }}>
             <p className="text-xs leading-relaxed" style={{ color: "var(--text-muted)" }}>
-              <strong style={{ color: "var(--text-secondary)" }}>Co v ceně není:</strong> hardware (doporučuju Mac mini
-              nebo VPS za ~300 Kč/měs) a API náklady, které platíš přímo poskytovateli — obvykle
-              300–1 500 Kč/měs při běžném použití. Radši to řeknu předem než po faktuře.
+              <strong style={{ color: "var(--text-secondary)" }}>Co v ceně není:</strong> hardware (stačí Mac mini
+              nebo VPS za ~300 Kč/měs) a API, které platíš přímo poskytovateli — obvykle
+              300–1 500 Kč/měs. Radši to řeknu předem, než abys to našel na faktuře.
             </p>
           </div>
         </div>
@@ -396,23 +398,23 @@ export default function AiWorkerPage() {
           <div className="mx-auto max-w-2xl text-center">
             <p className="eyebrow">Proč já</p>
             <h2 className="text-4xl font-light tracking-tight md:text-5xl" style={{ color: "var(--text-primary)" }}>
-              Neříkám. Dělám.
+              Tři věci, které ti nikdo jiný neřekne.
             </h2>
           </div>
 
           <div className="mt-12 grid gap-6 md:grid-cols-3">
             {[
               {
-                title: "Stavím, ne radím",
-                body: "Navrhnu architekturu a sám ji naprogramuju. Od prvního nápadu po běžící produkt, jeden člověk. Žádné předávání mezi agenturami, kde se ztratí kontext.",
+                title: "Mluvíš pořád se mnou",
+                body: "Žádná agentura, žádný account manager, žádné předávání. Kdo ti to navrhne, ten to taky naprogramuje. Když se něco podělá ve dvě ráno, víš, komu napsat.",
               },
               {
-                title: "Tvoje data zůstanou tvoje",
-                body: "Agent běží u tebe — na tvém Mac mini nebo na VPS, kterou si platíš ty. Žádné trénování na tvých datech, žádné sdílené kontejnery. Přístupy jen taková, jaká potřebuje.",
+                title: "Data ti neodejdou z baráku",
+                body: "Agent běží u tebe — na tvém Mac mini nebo VPS, kterou platíš ty. Nikdo se na tvoje e-maily nekouká, nic se na tvých datech netrénuje. Přesně taková práva, jaká potřebuje, ani o písmeno víc.",
               },
               {
-                title: "Ověřeno v praxi",
-                body: "Šest aplikací, které reálně běží. Databáze s 1 194 entitami a organickým provozem z Googlu. Ne koncepty na papíře — věci, které si můžeš otevřít právě teď.",
+                title: "Nemusíš mi věřit",
+                body: "Šest aplikací běží právě teď. Databáze se 1 194 entitami má organický provoz z Googlu. Nejsou to koncepty ani dema — otevři si kterýkoliv a zkoušej. Když to nefunguje, nemám co prodávat.",
               },
             ].map((item) => (
               <div key={item.title} className="bento-item">
@@ -424,16 +426,16 @@ export default function AiWorkerPage() {
 
           {/* Podpis — Gottwaldův tah s citátem */}
           <div className="mx-auto mt-14 max-w-2xl text-center">
-            <blockquote
-              className="text-xl font-light italic leading-relaxed md:text-2xl"
+            <p
+              className="text-xl font-light leading-relaxed md:text-2xl"
               style={{ color: "var(--text-primary)" }}
             >
-              „Přestaň se ptát, co AI umí.
+              Nejdřív ti ukážu, co to umí.
               <br />
-              Ptej se, kolik hodin denně ti ušetří."
-            </blockquote>
+              <span style={{ color: "var(--text-secondary)" }}>Pak se teprve bavíme o ceně.</span>
+            </p>
             <p className="mt-5 text-sm" style={{ color: "var(--text-muted)" }}>
-              Petr Piskáček — AI builder
+              Petr Piskáček
             </p>
           </div>
         </div>

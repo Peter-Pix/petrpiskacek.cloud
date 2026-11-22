@@ -12,21 +12,22 @@ export default function HomeSell() {
     <section className="section-apple">
       <div className="container-apple">
         <div className="mx-auto max-w-3xl text-center">
-          <p className="eyebrow">Ne jen demo</p>
+          <p className="eyebrow">A co ty?</p>
           <h2
             className="text-4xl font-light leading-tight tracking-tight md:text-5xl lg:text-6xl"
             style={{ color: "var(--text-primary)" }}
           >
-            Tohle si můžeš nechat
+            Co žere hodiny
             <br />
-            <span className="text-gradient-gold">postavit taky.</span>
+            <span className="text-gradient-gold">tobě?</span>
           </h2>
           <p
             className="mx-auto mt-6 max-w-xl text-base leading-relaxed md:text-lg"
             style={{ color: "var(--text-secondary)" }}
           >
-            Každá aplikace výš vznikla proto, že někdo potřeboval ušetřit hodiny.
-            Řekni mi, co žere tobě, a postavím ti agenta, který to udělá za tebe.
+            Každá z těch aplikací výš vznikla z konkrétní bolesti. Někdo trávil dvě hodiny
+            denně tříděním e-mailů, někdo opisováním smluv. Řekni mi, co děláš pořád
+            dokola ty — a postavím ti nástroj, který to dělá místo tebe.
           </p>
           <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <Link
@@ -36,7 +37,7 @@ export default function HomeSell() {
                 trackEvent("click_cta", { cta: "home_ai_worker", location: "services" })
               }
             >
-              Chci AI pracovníka
+              Chci to taky
             </Link>
             <a
               href="mailto:info@petrpiskacek.cz"
@@ -45,7 +46,7 @@ export default function HomeSell() {
                 trackEvent("click_cta", { cta: "home_email", location: "services" })
               }
             >
-              Napsat mi
+              Napsat, co mě štve
             </a>
           </div>
         </div>

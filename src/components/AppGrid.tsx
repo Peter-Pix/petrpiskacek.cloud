@@ -4,6 +4,7 @@ import { useRef, useEffect, useState } from "react";
 import Link from "next/link";
 import { apps, type App } from "@/lib/apps";
 import { trackEvent } from "@/lib/track";
+import { portalAsset } from "@/lib/asset";
 
 const statusLabels: Record<string, { label: string; color: string }> = {
   online: { label: "Běží", color: "var(--status-online)" },
@@ -15,31 +16,37 @@ const statusLabels: Record<string, { label: string; color: string }> = {
 const STORIES: Record<string, { hook: string; body: string }> = {
   karel: {
     hook: "Přijde e-mail, Karel se stará.",
-    body: "Rozpozná to důležité. Postará se o vše, co není. Odpoví na jednoduché rutinní věci. Práce bez výmluv.",
+    body: "Rozpozná, co je důležité. Zbytek vyřídí sám — odpoví na rutinu, připraví podklady, označí, co máš řešit ty. Ráno otevřeš schránku a už je to hotové.",
   },
   sparring: {
     hook: "Víc hlav víc ví.",
-    body: "Stačí nápad a klik. Návrh aplikace se vytvoří během pár vteřin.",
+    body: "Popíšeš nápad jednou větou a za pár vteřin máš návrh — strukturu, obrazovky, logiku. Ne abys to dodělal, ale abys konečně viděl, o čem mluvíš.",
   },
   "flash-ui": {
     hook: "Design na dotek.",
-    body: "Design pro váš web. Přidejte nový formulář, chat, ceník. Cokoliv jen chcete.",
+    body: "Napíšeš, co potřebuješ — formulář, ceník, chat — a máš hotovou komponentu. Bez briefování designéra, bez čekání do příštího sprintu.",
   },
   "4rap": {
     hook: "Za hranicí hudby.",
-    body: "Vědomostní graf české rapové scény. Chaos dostal řád. Přesvědčte se sami.",
+    body: "Vědomostní graf český rapový scény. 1 194 interpretů, alb a vazeb, které drží pohromadě. Když hledáš, kdo s kým a proč — najdeš to tady, ne ve třech rozpracovaných dokumentech.",
   },
   docbot: {
     hook: "Šikovný úředník.",
-    body: "Žádné ruční vyplňování. Smlouvy snadno a rychle. Dělejte to jednoduše.",
+    body: "Smlouvu nahraješ, on ji přečte, upozorní na rizika a vysvětlí, co vlastně podepisuješ. Česky, srozumitelně, bez paragrafů.",
   },
   terminall: {
     hook: "Vítej v Matrixu.",
-    body: "Naučte se terminál jinak. Učitel opravuje chyby a napovídá. Lekce s příběhem.",
+    body: "Učíš se terminál na příběhu, ne na manuálu. Uděláš chybu, učitel tě zastaví a vysvětlí proč. Po pár lekcích přestaneš být závislej na myši.",
   },
 };
 
-export default function AppGrid({ ids }: { ids?: string[] }) {
+export default function AppGrid({
+  ids,
+  portalToken,
+}: {
+  ids?: string[];
+  portalToken?: string | null;
+}) {
   const visibleApps = ids ? apps.filter((a) => ids.includes(a.id)) : apps;
 
   return (
@@ -48,7 +55,7 @@ export default function AppGrid({ ids }: { ids?: string[] }) {
         {/* Jedna appka na řádek — na mobilu i desktopu. Velké rozestupy. */}
         <div className="space-y-40 md:space-y-64">
           {visibleApps.map((app) => (
-            <AppRow key={app.id} app={app} />
+            <AppRow key={app.id} app={app} portalToken={portalToken} />
           ))}
         </div>
       </div>
@@ -56,7 +63,7 @@ export default function AppGrid({ ids }: { ids?: string[] }) {
   );
 }
 
-function AppRow({ app }: { app: App }) {
+function AppRow({ app, portalToken }: { app: App; portalToken?: string | null }) {
   const ref = useRef<HTMLElement>(null);
   const [visible, setVisible] = useState(false);
 
@@ -112,7 +119,7 @@ function AppRow({ app }: { app: App }) {
         <div className="mb-6 md:mb-10">
           <div className="card-hover overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-[var(--card-shadow)]">
             <img
-              src={`/screenshots/${app.id}.jpg`}
+              src={portalAsset(`/screenshots/${app.id}.jpg`, portalToken)}
               alt={`Screenshot aplikace ${app.name}`}
               loading="lazy"
               className="aspect-[16/10] w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
