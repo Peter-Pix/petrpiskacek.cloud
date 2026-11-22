@@ -15,8 +15,8 @@ const ROTATING_QUOTES = [
 // Reálné důkazy — čísla, která jdou ověřit
 const PROOF = [
   { value: "6", label: "nástrojů v provozu" },
-  { value: "1 194", label: "entit ve 4rap.cz" },
-  { value: "0 Kč", label: "za tvoje data" },
+  { value: "8 366", label: "entit ve 4rap.cz" },
+  { value: "47", label: "projektů postaveno" },
 ];
 
 export default function Hero() {

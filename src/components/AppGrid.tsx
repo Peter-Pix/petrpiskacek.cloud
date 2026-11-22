@@ -28,7 +28,7 @@ const STORIES: Record<string, { hook: string; body: string }> = {
   },
   "4rap": {
     hook: "Za hranicí hudby.",
-    body: "Vědomostní graf český rapový scény. 1 194 interpretů, alb a vazeb, které drží pohromadě. Když hledáš, kdo s kým a proč — najdeš to tady, ne ve třech rozpracovaných dokumentech.",
+    body: "Vědomostní graf český rapový scény. 8 366 entit a 34 794 vazeb, které drží pohromadě. Když hledáš, kdo s kým a proč — najdeš to tady, ne ve třech rozpracovaných dokumentech.",
   },
   docbot: {
     hook: "Šikovný úředník.",

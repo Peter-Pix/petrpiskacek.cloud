@@ -95,36 +95,126 @@ export default function AiWorkerPage() {
             </h2>
           </div>
 
-          <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
-            {/* Case study 1 — Sovereign OS */}
+          <div className="mt-12 space-y-6">
+            {/* Case study 1 — 4rap.cz */}
             <div className="bento-item">
-              <p className="eyebrow">Autonomní AI tým</p>
-              <h3 className="mt-2 text-2xl font-light">50 firem v 13 sektorech</h3>
-              <p className="mt-3 text-sm leading-relaxed" style={{ color: "var(--text-secondary)" }}>
-                Sovereign OS — tým AI agentů (Scout, Strategist, Spine) reálně běžel a vygeneroval
-                50 kvalifikovaných B2B leadů napříč 13 sektory, každý se strukturovanou analýzou bolesti.
-              </p>
-              <div className="mt-4 flex gap-3 text-sm">
-                <span className="rounded-full px-3 py-1" style={{ background: "var(--accent-soft)", color: "var(--accent)" }}>50 firem</span>
-                <span className="rounded-full px-3 py-1" style={{ background: "var(--accent-soft)", color: "var(--accent)" }}>13 sektorů</span>
+              <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
+                <div className="max-w-xl">
+                  <p className="eyebrow">Datový produkt</p>
+                  <h3 className="mt-2 text-2xl font-light">
+                    4rap.cz — 8 366 entit, 34 794 vazeb
+                  </h3>
+                  <p className="mt-3 text-sm leading-relaxed" style={{ color: "var(--text-secondary)" }}>
+                    Propojená databáze české rapové scény. Každý track, album a interpret
+                    je propojený s žánrem, labelem, producentem a místem vzniku. Data se
+                    tahají z Deezeru a vlastních zdrojů, čistí se automatickým pipeline
+                    a staví se z nich statický web, který drží organický provoz z Googlu.
+                  </p>
+                  <p className="mt-3 text-sm leading-relaxed" style={{ color: "var(--text-muted)" }}>
+                    Postaveno za 561 commitů. Bez jediného člověka v týmu.
+                  </p>
+                </div>
+                <div className="grid shrink-0 grid-cols-2 gap-3 text-center md:grid-cols-2">
+                  {[
+                    ["8 366", "entit"],
+                    ["34 794", "vazeb"],
+                    ["7 151", "tracků"],
+                    ["278", "umělců"],
+                  ].map(([v, l]) => (
+                    <div key={l} className="rounded-xl border px-4 py-3" style={{ borderColor: "var(--border)" }}>
+                      <div className="text-lg font-light" style={{ color: "var(--gold)" }}>{v}</div>
+                      <div className="mt-0.5 text-[11px]" style={{ color: "var(--text-muted)" }}>{l}</div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+              <div className="mt-5">
+                <a
+                  href="https://4rap.cz"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="link-apple text-sm"
+                >
+                  Otevřít 4rap.cz →
+                </a>
               </div>
             </div>
 
-            {/* Case study 2 — 4rap */}
+            {/* Case study 2 — Highfive */}
             <div className="bento-item">
-              <p className="eyebrow">Datová platforma</p>
-              <h3 className="mt-2 text-2xl">1 194 entit, 4 379 vazeb</h3>
-              <p className="mt-3 text-sm leading-relaxed" style={{ color: "var(--text-secondary)" }}>
-                Postavil jsem 4rap.cz — propojenou databázi české rapové scény. Knowledge graph,
-                automatizovaný pipeline, reálný organický provoz z Google. Ukázka schopnosti stavět datové produkty.
-              </p>
-              <div className="mt-4 flex gap-3 text-sm">
-                <span className="rounded-full px-3 py-1" style={{ background: "var(--accent-soft)", color: "var(--accent)" }}>280 rapperů</span>
-                <span className="rounded-full px-3 py-1" style={{ background: "var(--accent-soft)", color: "var(--accent)" }}>604 alb</span>
-                <span className="rounded-full px-3 py-1" style={{ background: "var(--accent-soft)", color: "var(--accent)" }}>organic</span>
+              <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
+                <div className="max-w-xl">
+                  <p className="eyebrow">Provozní systém</p>
+                  <h3 className="mt-2 text-2xl font-light">
+                    Highfive — celý obchod v jedné aplikaci
+                  </h3>
+                  <p className="mt-3 text-sm leading-relaxed" style={{ color: "var(--text-secondary)" }}>
+                    Dvě kamenné pobočky, checklist směny s hlídáním pořadí kroků, evidence
+                    tržeb rozdělená na kratom a ostatní, počítání hotovosti s limitem,
+                    rozvrh směn, čtyři role s pobočkovým scopingem, mzdy a dovolené.
+                    A k tomu AI, která při předání směny shrne, co se dělo.
+                  </p>
+                  <p className="mt-3 text-sm leading-relaxed" style={{ color: "var(--text-muted)" }}>
+                    Nahradilo papírové sešity a Excel tabulky, které se rozbíjely.
+                  </p>
+                </div>
+                <div className="grid shrink-0 grid-cols-2 gap-3 text-center">
+                  {[
+                    ["9", "modulů"],
+                    ["4", "role"],
+                    ["2", "pobočky"],
+                    ["184", "commitů"],
+                  ].map(([v, l]) => (
+                    <div key={l} className="rounded-xl border px-4 py-3" style={{ borderColor: "var(--border)" }}>
+                      <div className="text-lg font-light" style={{ color: "var(--gold)" }}>{v}</div>
+                      <div className="mt-0.5 text-[11px]" style={{ color: "var(--text-muted)" }}>{l}</div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* Case study 3 — Sovereign OS */}
+            <div className="bento-item">
+              <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
+                <div className="max-w-xl">
+                  <p className="eyebrow">AI orchestrace</p>
+                  <h3 className="mt-2 text-2xl font-light">
+                    Tým agentů, který reálně pracoval
+                  </h3>
+                  <p className="mt-3 text-sm leading-relaxed" style={{ color: "var(--text-secondary)" }}>
+                    Sovereign OS — tři agenti (Scout, Strategist, Spine) běželi autonomně
+                    a vygenerovali 50 kvalifikovaných B2B leadů napříč 13 sektory. Každý
+                    lead měl strukturovanou analýzu bolesti a navržené řešení. Ne šablona —
+                    skutečná rešerše.
+                  </p>
+                </div>
+                <div className="grid shrink-0 grid-cols-2 gap-3 text-center">
+                  {[
+                    ["50", "firem"],
+                    ["13", "sektorů"],
+                    ["3", "agenti"],
+                    ["107", "commitů"],
+                  ].map(([v, l]) => (
+                    <div key={l} className="rounded-xl border px-4 py-3" style={{ borderColor: "var(--border)" }}>
+                      <div className="text-lg font-light" style={{ color: "var(--gold)" }}>{v}</div>
+                      <div className="mt-0.5 text-[11px]" style={{ color: "var(--text-muted)" }}>{l}</div>
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
           </div>
+
+          {/* Souhrn portfolia — tvrdý důkaz, že to není jeden projekt */}
+          <div className="mt-10 rounded-2xl border p-6 text-center md:p-8" style={{ borderColor: "var(--border)" }}>
+            <p className="text-sm leading-relaxed md:text-base" style={{ color: "var(--text-secondary)" }}>
+              Tohle není jeden produkt na ukázku. Je to <strong style={{ color: "var(--text-primary)" }}>47 projektů</strong> za
+              třináct měsíců — <strong style={{ color: "var(--text-primary)" }}>2 426 commitů</strong>, 32 655 souborů,
+              16 nasazených aplikací. Většinu z toho jsem napsal s AI agenty, které jsem si sám orchestroval.
+            </p>
+          </div>
+
         </div>
       </section>
 
