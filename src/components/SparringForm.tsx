@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { SparklesIcon, ArrowRightIcon, RefreshIcon } from "./icons";
 import { trackEvent } from "@/lib/track";
+import SparringExport, { type ExportBlock, type ExportAnswer } from "./SparringExport";
 import type { Block, BlockKind, BlockWithMeta, ClarifyQuestion } from "@/lib/sparring-types";
 
 
@@ -202,73 +203,32 @@ export default function SparringForm() {
     setError("");
   }
 
-  function buildMailtoUrl(): string {
-    const subject = "Návrh projektu — Sparring (petrpiskacek.cloud)";
-    const lines: string[] = [
-      "Ahoj Petře,",
-      "",
-      "posílám návrh projektu, který jsem si nechal promyslet na Sparringu (petrpiskacek.cloud/challenge).",
-      "",
-      "Zadání:",
-      prompt.trim(),
-      "",
-    ];
-
-    // Odpovědi na doplňující otázky
-    const answered = Object.entries(answers).filter(([, v]) => v.trim());
-    if (answered.length > 0) {
-      lines.push("Doplňující info:", "");
-      for (const [, v] of answered) {
-        lines.push(`- ${v.trim()}`);
-      }
-      lines.push("");
-    }
-
-    lines.push("---", "");
-
-    // Jednotlivé bloky
-    const blockTitles: Record<BlockKind, string> = {
-      core: "Jádro",
-      stack: "Stack",
-      costs: "Náklady",
-      timeline: "Postup",
-    };
-
+  function serializeBlocks(): ExportBlock[] {
+    const out: ExportBlock[] = [];
     for (const kind of BLOCK_ORDER) {
       const bm = blocks[kind];
       if (!bm) continue;
       const b = bm.block;
-      lines.push(`## ${blockTitles[kind]}`, "");
+      const rows: [string, string][] = [];
       if (b.kind === "core") {
-        lines.push(`Co to je: ${b.what}`);
-        lines.push(`Pro koho: ${b.forWhom}`);
-        lines.push(`Hlavní feature: ${b.mainFeature}`);
+        rows.push(["Co to je", b.what], ["Pro koho", b.forWhom], ["Hlavní feature", b.mainFeature]);
       } else if (b.kind === "stack") {
-        lines.push(`Frontend: ${b.frontend}`);
-        lines.push(`Backend: ${b.backend}`);
-        lines.push(`Databáze: ${b.database}`);
-        lines.push(`AI: ${b.ai}`);
-        lines.push(`Infra: ${b.infra}`);
+        rows.push(["Frontend", b.frontend], ["Backend", b.backend], ["Databáze", b.database], ["AI", b.ai], ["Infra", b.infra]);
       } else if (b.kind === "costs") {
-        lines.push(`Jednorázově: ${b.oneTime}`);
-        lines.push(`Měsíčně: ${b.monthly}`);
-        lines.push(`MVP: ${b.mvp}`);
-        if (b.note) lines.push(`Poznámka: ${b.note}`);
+        rows.push(["Jednorázově", b.oneTime], ["Měsíčně", b.monthly], ["MVP", b.mvp]);
+        if (b.note) rows.push(["Poznámka", b.note]);
       } else if (b.kind === "timeline") {
-        lines.push(`Fáze 1 (1-2 týdny): ${b.prvniFaze}`);
-        lines.push(`Fáze 2 (2-4 týdny): ${b.druhaFaze}`);
-        lines.push(`Fáze 3 (1+ měsíc): ${b.tretiFaze}`);
+        rows.push(["Fáze 1 (1-2 týdny)", b.prvniFaze], ["Fáze 2 (2-4 týdny)", b.druhaFaze], ["Fáze 3 (1+ měsíc)", b.tretiFaze]);
       }
-      if (bm.expansion) {
-        lines.push("", `Rozšíření: ${bm.expansion}`);
-      }
-      lines.push("");
+      out.push({ title: BLOCK_LABELS[kind], rows, expansion: bm.expansion });
     }
+    return out;
+  }
 
-    lines.push("---", "", "Vygenerováno živě pomocí Petr's AI stacku.");
-
-    const body = lines.join("\n");
-    return `mailto:info@petrpiskacek.cz?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  function serializeAnswers(): ExportAnswer[] {
+    return questions
+      .filter((q) => (answers[q.id] ?? "").trim())
+      .map((q) => ({ q: q.text, a: answers[q.id] ?? "" }));
   }
 
   return (
@@ -545,19 +505,11 @@ export default function SparringForm() {
               >
                 Plán je hotový. Můžeš ho rozšířit na jednotlivých blocích, nebo začít znovu.
               </p>
-              <a
-                href={buildMailtoUrl()}
-                onClick={() =>
-                  trackEvent("click_cta", { cta: "challenge_email", location: "challenge_done" })
-                }
-                className="inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-sm font-medium transition-all"
-                style={{
-                  backgroundColor: "var(--gold)",
-                  color: "var(--text-inverse)",
-                }}
-              >
-                Poslat emailem
-              </a>
+              <SparringExport
+                prompt={prompt}
+                answers={serializeAnswers()}
+                blocks={serializeBlocks()}
+              />
               <button
                 onClick={handleReset}
                 className="inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-sm font-medium transition-all"
