@@ -2,13 +2,13 @@
 @import "../vendor/ui/glass.css";
 
 @theme {
-  --color-gold: #c8962e;
-  --color-gold-light: #e4b44a;
+  --color-gold: #d4a94f;
+  --color-gold-light: #e7bd63;
 }
 
 :root {
-  --gold: #c8962e;
-  --gold-light: #e4b44a;
+  --gold: #d4a94f;
+  --gold-light: #e7bd63;
   /* Dark (default) */
   --bg: #09090b;
   --bg-primary: #111113;
@@ -18,7 +18,7 @@
   --border: rgba(255, 255, 255, 0.06);
   --text: #f4f4f5;
   --text-secondary: #a1a1aa;
-  --text-muted: #71717a;
+  --text-muted: #8a8a94;
   --text-inverse: #09090b;
   --hero-gradient-1: rgba(200, 150, 46, 0.12);
   --hero-gradient-2: rgba(200, 150, 46, 0.08);
@@ -34,10 +34,10 @@
   --input-bg: #09090b;
   --input-border: rgba(255, 255, 255, 0.1);
   --input-text: #f4f4f5;
-  --input-placeholder: #71717a;
+  --input-placeholder: #8a8a94;
   --scrollbar-thumb: rgba(200, 150, 46, 0.3);
   --selection-bg: rgba(200, 150, 46, 0.35);
-  --link-color: #c8962e;
+  --link-color: #d4a94f;
   --muted-border: rgba(255, 255, 255, 0.05);
   --status-online: #22c55e;
   --status-offline: #ef4444;

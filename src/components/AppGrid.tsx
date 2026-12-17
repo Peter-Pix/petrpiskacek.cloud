@@ -28,7 +28,7 @@ const STORIES: Record<string, { hook: string; body: string }> = {
   },
   "4rap": {
     hook: "Za hranicí hudby.",
-    body: "Vědomostní graf český rapový scény. 8 366 entit a 34 794 vazeb, které drží pohromadě. Když hledáš, kdo s kým a proč — najdeš to tady, ne ve třech rozpracovaných dokumentech.",
+    body: "Znalostní graf české rapové scény. 10 350 entit a 40 295 vazeb mezi interprety, tracky, alby a událostmi. Z nuly do první desítky Googlu — postavené pomocí AI agentů.",
   },
   docbot: {
     hook: "Šikovný úředník.",
@@ -132,7 +132,7 @@ function AppRow({ app, portalToken }: { app: App; portalToken?: string | null })
       <div className="flex flex-col items-start gap-6 lg:flex-row lg:items-center lg:justify-between">
         <p
           className="text-3xl font-light leading-tight tracking-tight md:text-5xl"
-          style={{ color: "#71717a" }}
+          style={{ color: "var(--text-secondary)" }}
         >
           {story.hook}
         </p>
@@ -154,7 +154,7 @@ function AppRow({ app, portalToken }: { app: App; portalToken?: string | null })
       <div className="mt-5 max-w-[800px] 2xl:max-w-[1000px]">
         <p
           className="text-base font-medium leading-relaxed md:text-lg"
-          style={{ color: "#71717a" }}
+          style={{ color: "var(--text-secondary)" }}
         >
           {story.body}
         </p>

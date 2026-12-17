@@ -6,7 +6,7 @@ import { MenuIcon, CloseIcon } from "./icons";
 import { SiteSwitcher } from "@piskacek/ui";
 
 const links = [
-  { href: "/", label: "Domů" },
+  { href: "/#case-studies", label: "Případové studie" },
   { href: "/ukazky", label: "Ukázky" },
   { href: "/cenik", label: "Ceník" },
 ];
@@ -28,11 +28,13 @@ export default function Nav() {
         ))}
         <li>
           <a
-            href="mailto:info@petrpiskacek.cz"
+            href="https://petrpiskacek.cz/#contact"
+            target="_blank"
+            rel="noopener noreferrer"
             className="rounded-full px-4 py-1.5 text-sm font-medium transition-opacity hover:opacity-85"
             style={{ background: "var(--gold)", color: "#09090b" }}
           >
-            Napsat
+            Spolupráce
           </a>
         </li>
       </ul>
@@ -73,12 +75,14 @@ export default function Nav() {
             ))}
             <li>
               <a
-                href="mailto:info@petrpiskacek.cz"
+                href="https://petrpiskacek.cz/#contact"
+                target="_blank"
+                rel="noopener noreferrer"
                 onClick={() => setOpen(false)}
                 className="block rounded-full px-5 py-3 text-center text-base font-medium"
                 style={{ background: "var(--gold)", color: "#09090b" }}
               >
-                Napsat
+                Spolupráce
               </a>
             </li>
           </ul>

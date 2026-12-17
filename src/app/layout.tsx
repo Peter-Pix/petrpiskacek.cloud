@@ -15,9 +15,9 @@ export const viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(defaultUrl),
-  title: "petrpiskacek.cloud — AI infrastruktura a experimenty",
+  title: "petrpiskacek.cloud — Projekty a případové studie",
   description:
-    "Live AI Lab. Běžící AI služby, architektury, experimenty a ukázky infrastruktury. Stavím AI systémy, které něco dělají.",
+    "Funkční AI agenti, automatizace a datové platformy od Petra Piskáčka. Problém, řešení a výsledek — s projekty, které si můžeš otevřít.",
   keywords: [
     "Petr Piskáček",
     "AI infrastruktura",
@@ -39,8 +39,8 @@ export const metadata: Metadata = {
     apple: "/apple-touch-icon.png",
   },
   openGraph: {
-    title: "petrpiskacek.cloud — AI infrastruktura a experimenty",
-    description: "Live AI Lab. Běžící AI služby, architektury, experimenty.",
+    title: "petrpiskacek.cloud — Projekty a případové studie",
+    description: "Funkční AI agenti, automatizace a datové platformy. Problém, řešení a výsledek.",
     type: "website",
     locale: "cs_CZ",
     url: defaultUrl,
@@ -48,8 +48,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "petrpiskacek.cloud — AI infrastruktura a experimenty",
-    description: "Live AI Lab. Běžící AI služby, architektury, experimenty.",
+    title: "petrpiskacek.cloud — Projekty a případové studie",
+    description: "Funkční AI agenti, automatizace a datové platformy. Problém, řešení a výsledek.",
     images: [`${defaultUrl}/og-image.png`],
   },
 };

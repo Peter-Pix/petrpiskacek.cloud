@@ -47,7 +47,7 @@ export default function JsonLd({
         "Automation",
       ],
       description:
-        "AI infrastruktura a experimenty. Autonomní AI pracovníci, agenti, automatizace.",
+        "Projekty a případové studie: AI agenti, automatizace a datové platformy. Problém, řešení a výsledek.",
     };
   }
 

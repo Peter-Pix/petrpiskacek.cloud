@@ -1,180 +1,62 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
 import { trackEvent } from "@/lib/track";
 
-// Rotující výroky — krátké, sebevědomé, bez klišé
-const ROTATING_QUOTES = [
-  "Míň práce.",
-  "Víc hotovo.",
-  "Ráno bez e-mailů.",
-  "Hotovo do oběda.",
-];
-
-// Reálné důkazy — čísla, která jdou ověřit
 const PROOF = [
-  { value: "6", label: "nástrojů v provozu" },
-  { value: "8 366", label: "entit ve 4rap.cz" },
-  { value: "47", label: "projektů postaveno" },
+  { value: "70+", label: "B2B leadů přes AI Worker" },
+  { value: "10 350", label: "entit ve 4rap.cz" },
+  { value: "Top 10", label: "na Googlu s AI agenty" },
 ];
 
 export default function Hero() {
-  const [quoteText, setQuoteText] = useState("");
-  const [quoteVisible, setQuoteVisible] = useState(true);
-
-  const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const quoteIdxRef = useRef(0);
-  const quoteCharRef = useRef(0);
-  const cancelledRef = useRef(false);
-
-  useEffect(() => {
-    cancelledRef.current = false;
-
-    const startQuoteTyping = () => {
-      if (cancelledRef.current) return;
-      const text = ROTATING_QUOTES[quoteIdxRef.current];
-      quoteCharRef.current = 0;
-      setQuoteText("");
-      setQuoteVisible(true);
-
-      const typeChar = () => {
-        if (cancelledRef.current) return;
-        if (quoteCharRef.current < text.length) {
-          setQuoteText(text.slice(0, quoteCharRef.current + 1));
-          quoteCharRef.current++;
-          // Pomalejší psaní — rychlé animace vypadají levně
-          const delay = text[quoteCharRef.current - 1] === " " ? 140 : 110;
-          timeoutRef.current = setTimeout(typeChar, delay);
-        } else {
-          timeoutRef.current = setTimeout(doBlink, 3200);
-        }
-      };
-
-      timeoutRef.current = setTimeout(typeChar, 600);
-    };
-
-    const doBlink = () => {
-      if (cancelledRef.current) return;
-      let blinkCount = 0;
-      const blink = () => {
-        if (cancelledRef.current) return;
-        if (blinkCount >= 4) {
-          setQuoteVisible(false);
-          timeoutRef.current = setTimeout(() => {
-            if (cancelledRef.current) return;
-            quoteIdxRef.current = (quoteIdxRef.current + 1) % ROTATING_QUOTES.length;
-            timeoutRef.current = setTimeout(startQuoteTyping, 1000);
-          }, 1200);
-          return;
-        }
-        setQuoteVisible((v) => !v);
-        blinkCount++;
-        timeoutRef.current = setTimeout(blink, 380);
-      };
-      blink();
-    };
-
-    timeoutRef.current = setTimeout(startQuoteTyping, 600);
-
-    return () => {
-      cancelledRef.current = true;
-      if (timeoutRef.current) clearTimeout(timeoutRef.current);
-    };
-  }, []);
-
   return (
-    <section className="hero-bg relative flex min-h-[100svh] flex-col items-center justify-center px-5 pb-16 pt-24 text-center">
+    <section className="hero-bg relative overflow-hidden px-5 pb-20 pt-32 sm:pb-24 sm:pt-36">
       <div className="hero-grid" aria-hidden="true" />
-
-      <div className="container-narrow relative z-10">
-        <p
-          className="eyebrow mb-5 animate-fade-in-up"
-          style={{ color: "var(--gold)" }}
-        >
-          Praha · AI nástroje na míru
-        </p>
-
-        <h1
-          className="headline-xl mb-5"
-          style={{
-            minHeight: "1.3em",
-            transition: "opacity 1.1s ease, filter 1.1s ease",
-            opacity: quoteVisible ? 1 : 0,
-            filter: quoteVisible ? "blur(0)" : "blur(10px)",
-          }}
-        >
-          <span>{quoteText}</span>
-          {quoteVisible && <span className="terminal-cursor" />}
-        </h1>
-
-        <p
-          className="subhead mx-auto mb-4 max-w-xl animate-fade-in-up"
-          style={{ animationDelay: "0.3s" }}
-        >
-          Postavím ti nástroj, který ti vrátí hodiny denně. Tohle je šest z nich — otevři si kterýkoliv.
-        </p>
-
-
-        <div
-          className="flex flex-col items-center justify-center gap-3 animate-fade-in-up sm:flex-row"
-          style={{ animationDelay: "0.45s" }}
-        >
-          <Link
-            href="/ai-worker"
-            className="btn-apple btn-apple-primary w-full sm:w-auto"
-            onClick={() =>
-              trackEvent("click_cta", { cta: "hero_ai_worker", location: "hero" })
-            }
-          >
-            Chci ušetřit hodiny
-          </Link>
-          <a
-            href="#apps"
-            className="btn-apple btn-apple-secondary w-full sm:w-auto"
-            onClick={() =>
-              trackEvent("click_cta", { cta: "hero_apps", location: "hero" })
-            }
-          >
-            Podívat se, co umí
-          </a>
+      <div className="container-apple relative z-10">
+        <div className="max-w-4xl">
+          <p className="eyebrow animate-fade-in-up" style={{ color: "var(--gold)" }}>
+            Petr Piskáček · realizace a důkazy
+          </p>
+          <h1 className="headline-xl mt-6 !text-[clamp(2.8rem,7vw,5.8rem)]">
+            Ne sliby. Funkční systémy, které jsem postavil.
+          </h1>
+          <p className="subhead mt-7 max-w-2xl">
+            AI agenti, automatizace a datové platformy. Každý projekt řeší konkrétní problém —
+            a můžeš si ho otevřít.
+          </p>
+          <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+            <a
+              href="#case-studies"
+              className="btn-apple btn-apple-primary w-full sm:w-auto"
+              onClick={() => trackEvent("click_cta", { cta: "case_studies", location: "hero" })}
+            >
+              Prohlédnout případové studie
+            </a>
+            <a
+              href="https://petrpiskacek.cz/#contact"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-apple btn-apple-secondary w-full sm:w-auto"
+              onClick={() => trackEvent("click_cta", { cta: "contact_cz", location: "hero" })}
+            >
+              Chci něco podobného
+            </a>
+          </div>
         </div>
 
-        {/* Důkaz — tři čísla, ne sliby */}
-        <div
-          className="mx-auto mt-14 grid max-w-lg grid-cols-3 gap-4 border-t pt-8 animate-fade-in-up"
-          style={{ borderColor: "var(--border)", animationDelay: "0.6s" }}
-        >
+        <div className="mt-14 grid max-w-3xl grid-cols-3 gap-4 border-t pt-8" style={{ borderColor: "var(--border)" }}>
           {PROOF.map(({ value, label }) => (
-            <div key={label} className="text-center">
-              <div
-                className="text-2xl font-light tracking-tight md:text-3xl"
-                style={{ color: "var(--gold)" }}
-              >
+            <div key={label}>
+              <div className="text-2xl font-semibold tracking-tight md:text-4xl" style={{ color: "var(--gold)" }}>
                 {value}
               </div>
-              <div
-                className="mt-1 text-[11px] leading-tight md:text-xs"
-                style={{ color: "var(--text-muted)" }}
-              >
+              <div className="mt-2 text-[11px] leading-snug md:text-sm" style={{ color: "var(--text-muted)" }}>
                 {label}
               </div>
             </div>
           ))}
         </div>
       </div>
-
-      {/* Scroll hint */}
-      <a
-        href="#apps"
-        aria-label="Přejít na aplikace"
-        className="absolute bottom-6 left-1/2 z-10 -translate-x-1/2 opacity-40 transition-opacity hover:opacity-80"
-        style={{ color: "var(--text-muted)" }}
-      >
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-          <path d="M12 5v14M5 12l7 7 7-7" />
-        </svg>
-      </a>
     </section>
   );
 }
