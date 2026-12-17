@@ -62,7 +62,7 @@ export default async function Home({
         portalToken={portalToken}
       />
 
-      <AppGrid ids={["docbot", "flash-ui", "terminall"]} portalToken={portalToken} />
+      <AppGrid ids={["docbot", "flash-ui", "terminall", "kasparov"]} portalToken={portalToken} />
       <HomeSell />
       <Footer />
     </main>

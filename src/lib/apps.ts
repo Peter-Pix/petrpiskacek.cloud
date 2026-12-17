@@ -85,4 +85,16 @@ export const apps: App[] = [
     external: true,
     category: "tool",
   },
+  {
+    id: "kasparov",
+    name: "Kašparov",
+    emoji: "",
+    tagline: "Šachový soupeř s osobností",
+    description:
+      "Hraje poctivě přes Stockfish, komentuje situačně a umí mlčet. Beta experiment.",
+    status: "beta",
+    href: "https://kasparov-playchess.vercel.app",
+    external: true,
+    category: "ai",
+  },
 ];

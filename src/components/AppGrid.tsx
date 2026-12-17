@@ -38,6 +38,10 @@ const STORIES: Record<string, { hook: string; body: string }> = {
     hook: "Vítej v Matrixu.",
     body: "Učíš se terminál na příběhu, ne na manuálu. Uděláš chybu, učitel tě zastaví a vysvětlí proč. Po pár lekcích přestaneš být závislej na myši.",
   },
+  kasparov: {
+    hook: "Šachy, které mají lidskou tvář.",
+    body: "Kašparov není chatbot přilepený k šachovnici. Hraje poctivě přes Stockfish, ale komentuje situaci, drží tempo a mlčí, když máš na práci tah. Beta experiment, který si můžeš zahrát.",
+  },
 };
 
 export default function AppGrid({
